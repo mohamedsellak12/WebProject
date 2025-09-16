@@ -1,0 +1,69 @@
+/* You can add global styles to this file, and also import other style files */
+/* Conteneur principal de la toolbar */
+.apexcharts-toolbar {
+  background-color: transparent !important;
+  z-index: 10;
+  top: 10px !important;
+  right: 10px !important;
+}
+
+/* Icônes dans la toolbar */
+.apexcharts-toolbar svg {
+  fill: #ffffff !important;        /* couleur de l'icône */
+  width: 20px !important;
+  height: 20px !important;
+}
+
+/* Espacement entre les boutons */
+.apexcharts-toolbar > div {
+  margin-left: 8px;
+}
+
+/* Menu contextuel (ex: download) */
+.apexcharts-menu {
+  background-color: white !important;
+  color: #333 !important;
+  border-radius: 6px;
+  padding: 4px 0;
+  font-size: 14px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+}
+
+/* Élément dans le menu */
+.apexcharts-menu-item {
+  padding: 6px 16px;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.apexcharts-menu-item:hover {
+  background-color: #f3f4f6;
+}
+
+/* Tooltip container */
+.apexcharts-tooltip {
+  background: white !important;
+  color: #1f2937 !important; /* gris foncé */
+  border: 1px solid #e5e7eb;
+  border-radius: 8px;
+  font-size: 14px;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+}
+
+/* Texte de l’étiquette */
+.apexcharts-tooltip-title {
+  background: #f3f4f6 !important; /* Gris clair */
+  color: #111827 !important;      /* Texte sombre */
+  font-weight: 600;
+}
+
+/* Ligne de légende */
+.apexcharts-tooltip-series-group {
+  color: #1f2937 !important;
+}
+
+/* Valeur mise en évidence (ex: 27) */
+.apexcharts-tooltip-text-value {
+  font-weight: bold;
+  color: #111827 !important;
+}

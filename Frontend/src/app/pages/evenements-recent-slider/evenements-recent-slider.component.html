@@ -1,0 +1,46 @@
+<div class="w-full overflow-hidden px-4 py-8 relative">
+  <!-- Slider wrapper -->
+  <div
+    class="flex transition-transform duration-700 ease-in-out"
+    [style.transform]="'translateX(-' + (currentSlide * 100) + '%)'"
+    [style.width]="groupedEvenements.length * 100 + '%'"
+  >
+    <!-- Slide -->
+    <div
+      *ngFor="let slide of groupedEvenements"
+      class="w-full flex-shrink-0 px-2 box-border"
+    >
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 w-full">
+        <ng-container *ngFor="let evenement of slide">
+          <ng-container *ngIf="evenement; else emptyCard">
+            <div class="border rounded-2xl p-4 shadow bg-white transition hover:scale-105">
+              <img
+                [src]="getImageUrl(evenement.image)"
+                alt="Image événement"
+                class="rounded-lg h-64 w-full object-cover mb-2"
+              />
+              <h3 class="text-lg font-semibold">{{ evenement.titre }}</h3>
+              <p class="text-sm text-gray-600">{{ evenement.date }}</p>
+            </div>
+          </ng-container>
+          <ng-template #emptyCard>
+            <div class="h-60 border rounded-2xl bg-gray-100"></div>
+          </ng-template>
+        </ng-container>
+      </div>
+    </div>
+  </div>
+
+  <!-- Boutons pagination -->
+  <div class="flex justify-center mt-4 space-x-2">
+    <button
+      *ngFor="let  i = index of groupedEvenements"
+      (click)="goToSlide(i)"
+      class="rounded-full transition-all duration-300"
+      [ngClass]="{
+        'w-4 h-4 bg-blue-600 scale-110': i === currentSlide,
+        'w-3 h-3 bg-gray-300 hover:bg-blue-400': i !== currentSlide
+      }"
+    ></button>
+  </div>
+</div>

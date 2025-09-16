@@ -1,0 +1,8 @@
+<button (click)="logout()" class="flex items-center space-x-2 bg-red-600 text-white font-bold  p-4 rounded hover:bg-red-700">
+  <i class="fa-solid fa-right-from-bracket"></i>
+  <span >Se déconnecter</span>
+</button>
+
+<div *ngIf="loading">
+  <app-loading></app-loading>
+</div>

@@ -1,0 +1,32 @@
+<div class="w-full h-full p-4 sm:p-6">
+  <div class="bg-white dark:bg-gray-900 rounded-xl shadow-lg p-4 sm:p-6">
+    <!-- En-tête -->
+    <div class="flex flex-col sm:flex-row justify-between sm:items-center gap-4 mb-6">
+      <h2 class="text-2xl font-semibold text-gray-800 dark:text-white">
+        Statistiques des billets
+      </h2>
+
+      <select
+        class="border border-gray-300 dark:border-gray-600 dark:bg-gray-800 dark:text-white rounded-md px-4 py-2"
+        [(ngModel)]="anneeActuelle"
+        (change)="getStats(anneeActuelle)"
+      >
+        <option *ngFor="let annee of anneesDisponibles" [value]="annee">{{ annee }}</option>
+      </select>
+    </div>
+
+    <!-- Graphique -->
+    <div class="w-full overflow-x-auto">
+      <apx-chart
+        *ngIf="chartOptions"
+        [series]="chartOptions.series"
+        [chart]="chartOptions.chart"
+        [xaxis]="chartOptions.xaxis"
+        [title]="chartOptions.title"
+        [stroke]="chartOptions.stroke"
+        [dataLabels]="chartOptions.dataLabels"
+        class="w-full max-w-full"
+      ></apx-chart>
+    </div>
+  </div>
+</div>

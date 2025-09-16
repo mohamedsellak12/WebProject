@@ -1,0 +1,118 @@
+<!-- Sidebar visible uniquement sur md+ -->
+<div
+  class=" bg-gray-800 hidden md:block mt-10 ml-10 w-64  p-6 rounded-xl shadow-md text-white space-y-4"
+>
+  <nav class="space-y-4">
+    <div >
+       
+        <a [routerLink]="goToDashBoard()"
+          [ngClass]="{
+    'text-orange-500 border-l-4 border-orange-500 bg-gray-900': isActiveRoute(goToDashBoard()),
+    'text-white': !isActiveRoute(goToDashBoard())
+  }"
+         class="block py-2 px-4 rounded-lg hover:bg-gray-900   text-white font-medium">
+            <i class="fa-solid fa-chart-line w-5"></i>
+             <span> Tableau de bord</span>
+        </a>
+    </div>
+    <div >
+
+        <a [routerLink]="goToUserInfos()"
+          [ngClass]="{
+    'text-orange-500 border-l-4 border-orange-500 bg-gray-900': isActiveRoute(goToUserInfos()),
+    'text-white': !isActiveRoute(goToUserInfos())
+  }"
+         class="block py-2 px-4 rounded-lg hover:bg-gray-900   text-white font-medium">
+            <i class="fa-solid fa-user w-5"></i>
+      <span> Mes informations</span>
+        </a>
+    </div>
+    <div >
+
+        <a [routerLink]="goToUserPassword()"
+          [ngClass]="{
+    'text-orange-500 border-l-4 border-orange-500 bg-gray-900': isActiveRoute(goToUserPassword()),
+    'text-white': !isActiveRoute(goToUserPassword())
+  }"
+         class="block py-2 px-4 rounded-lg hover:bg-gray-900   text-white font-medium">
+           <i class="fa-solid fa-lock w-5"></i>
+          <span> Sécurité</span>
+        </a>
+    </div>
+    <div *ngIf="user.role==='admin'">
+        <a  ng routerLink="/admin/categories"
+          [ngClass]="{
+    'text-orange-500 border-l-4 border-orange-500 bg-gray-900': isActiveRoute('/admin/categories'),
+    'text-white': !isActiveRoute('/admin/categories')
+  }"
+         class="block py-2 px-4 rounded-lg hover:bg-gray-900   text-white font-medium">
+         <i class="fas fa-folder"></i> 
+         <span> catégories</span>
+        </a>
+    </div>
+     <div *ngIf="user.role==='admin'">
+        <a  ng routerLink="/admin/Evenement-no-valider"
+          [ngClass]="{
+    'text-orange-500 border-l-4 border-orange-500 bg-gray-900': isActiveRoute('/admin/Evenement-no-valider'),
+    'text-white': !isActiveRoute('/admin/Evenement-no-valider')
+  }"
+        class="block py-2 px-4 rounded-lg hover:bg-gray-900   text-white font-medium">
+        <i class="far fa-check-circle"></i>
+        <span> des Evenements</span>
+        </a>
+    </div>
+    <div *ngIf="user.role==='organisateur'" >
+      
+        <a  ng routerLink="/organisateur/evenement"
+         [ngClass]="{
+    'text-orange-500 border-l-4 border-orange-500 bg-gray-900': isActiveRoute('/organisateur/evenement'),
+    'text-white': !isActiveRoute('/organisateur/evenement')
+  }"
+         class="block py-2 px-4 rounded-lg hover:bg-gray-900  text-white font-medium">
+         <i class="fas fa-plus"></i>
+         <span> Evenement</span>
+        </a>
+    </div>
+    <div *ngIf="user.role==='organisateur'"  >
+
+        <a  ng routerLink="/organisateur/evenements"
+         [ngClass]="{
+    'text-orange-500 border-l-4 border-orange-500 bg-gray-900': isActiveRoute('/organisateur/evenements'),
+    'text-white': !isActiveRoute('/organisateur/evenements')
+  }"
+         class="block py-2 px-4 rounded-lg hover:bg-gray-900   text-white font-medium" >
+           <i class="fa-solid fa-ticket w-5"></i>
+           <span> Mes Evenements</span>
+         </a>
+    </div>
+    <div *ngIf="user.role==='client'"  >
+
+        <a  ng routerLink="/client/favoris"
+          [ngClass]="{
+    'text-orange-500 border-l-4 border-orange-500 bg-gray-900': isActiveRoute('/client/favoris'),
+    'text-white': !isActiveRoute('/client/favoris')
+  }"
+         class="block py-2 px-4 rounded-lg hover:bg-gray-900 text-white font-medium" >
+         <i class="fa-solid fa-heart "></i>
+           <span> Mes favoris </span>
+        </a>
+    </div>
+
+     <div *ngIf="user.role==='client'"  >
+
+        <a  ng routerLink="/client/mesreservation"
+          [ngClass]="{
+    'text-orange-500 border-l-4 border-orange-500 bg-gray-900': isActiveRoute('/client/mesreservation'),
+    'text-white': !isActiveRoute('/client/mesreservation')
+  }"
+         class="block py-2 px-4 rounded-lg hover:bg-gray-900   text-white font-medium" >
+           <i class="fa-solid fa-ticket w-5"></i>
+           <span> Mes réservations</span>
+        </a>
+    </div>
+
+    <div>
+      <app-logout></app-logout>
+    </div>
+  </nav>
+</div>

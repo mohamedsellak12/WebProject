@@ -1,0 +1,108 @@
+<p *ngIf="message" class="text-green-400 text-center font-medium">{{ message }}</p>
+<div *ngIf="loading">
+  <app-loading></app-loading>
+</div>
+
+<form (ngSubmit)="onSubmit()" class="max-w-3xl mx-auto  text-white p-8 rounded-2xl  space-y-6">
+
+  <h2 class="text-2xl font-bold border-b border-orange-500 pb-2">Modifier un événement</h2>
+
+  <!-- Titre -->
+  <div>
+    <label class="block font-medium mb-1">Titre</label>
+    <input type="text" name="titre" [(ngModel)]="evenement.titre"
+      class="w-full bg-[#061427] text-white border border-gray-700 rounded-md px-4 py-2 focus:ring-2 focus:ring-orange-500"
+      placeholder="Titre de l’événement" required />
+  </div>
+
+  <!-- Description -->
+  <div>
+    <label class="block font-medium mb-1">Description</label>
+    <textarea name="description" [(ngModel)]="evenement.description" rows="4"
+      class="w-full bg-[#061427] text-white border border-gray-700 rounded-md px-4 py-2 focus:ring-2 focus:ring-orange-500"
+      placeholder="Décris ton événement" required></textarea>
+  </div>
+
+  <!-- Dates -->
+  <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+    <div>
+      <label class="block font-medium mb-1">Date de début</label>
+      <input type="datetime" name="date_debut" [(ngModel)]="evenement.date_debut"
+        class="w-full bg-[#061427] text-white border border-gray-700 rounded-md px-4 py-2 focus:ring-2 focus:ring-orange-500"
+        required />
+    </div>
+    <div>
+      <label class="block font-medium mb-1">Date de fin</label>
+      <input type="datetime" name="date_fin" [(ngModel)]="evenement.date_fin"
+        class="w-full bg-[#061427] text-white border border-gray-700 rounded-md px-4 py-2 focus:ring-2 focus:ring-orange-500"
+        required />
+    </div>
+  </div>
+
+  <!-- Lieu -->
+  <div>
+    <label class="block font-medium mb-1">Lieu</label>
+    <input type="text" name="lieu" [(ngModel)]="evenement.lieu"
+      class="w-full bg-[#061427] text-white border border-gray-700 rounded-md px-4 py-2 focus:ring-2 focus:ring-orange-500"
+      placeholder="Ville, adresse..." required />
+  </div>
+
+  <!-- Catégorie -->
+  <div>
+    <label class="block font-medium mb-1">Catégorie</label>
+    <select name="categorie_id" [(ngModel)]="evenement.categorie_id"
+      class="w-full bg-[#061427] text-white border border-gray-700 rounded-md px-4 py-2 focus:ring-2 focus:ring-orange-500">
+      <option [ngValue]="null">Aucune</option>
+      <option *ngFor="let cat of categories" [value]="cat.id">{{ cat.nom }}</option>
+    </select>
+  </div>
+
+  <!-- Image -->
+  <div>
+    <label class="block font-medium mb-1">Image</label>
+    <input type="file" (change)="onFileSelected($event)" accept="image/*"
+      class="w-full text-white border border-gray-700 bg-[#061427] rounded-md px-4 py-2 file:mr-4 file:py-2 file:px-4 file:rounded-full file:border-0 file:text-sm file:bg-orange-100 file:text-black hover:file:bg-orange-200" />
+
+    <!-- Affichage image -->
+    <div *ngIf="evenement.image" class="mt-4">
+      <img [src]="getImageUrl(evenement.image)" alt="Image de l'événement"
+        class="w-40 h-40 object-cover rounded shadow border border-gray-500" />
+    </div>
+  </div>
+
+  <!-- Billets -->
+  <div class="space-y-4">
+    <label class="block font-medium mb-1">Types de billets</label>
+    <div *ngFor="let billet of evenement.types_billets; let i = index"
+      class="bg-[#101f36] border border-gray-700 rounded-xl p-4 space-y-2 relative">
+
+      <input type="text" [(ngModel)]="billet.libelle" name="libelle{{i}}" placeholder="Libellé"
+        class="w-full bg-[#061427] text-white border border-gray-600 rounded-md px-3 py-2 focus:ring-2 focus:ring-orange-500"
+        required />
+
+      <div class="grid grid-cols-2 gap-4">
+        <input type="number" [(ngModel)]="billet.prix" name="prix{{i}}" placeholder="Prix"
+          class="w-full bg-[#061427] text-white border border-gray-600 rounded-md px-3 py-2 focus:ring-2 focus:ring-orange-500"
+          required />
+        <input type="number" [(ngModel)]="billet.nombre_places" name="places{{i}}" placeholder="Places"
+          class="w-full bg-[#061427] text-white border border-gray-600 rounded-md px-3 py-2 focus:ring-2 focus:ring-orange-500"
+          required />
+      </div>
+
+      <button type="button" (click)="removeBillet(i)"
+        class="absolute top-2 right-2 text-red-400 hover:text-red-600 text-sm">✕</button>
+    </div>
+
+    <button type="button" (click)="addBillet()" class="text-orange-400 hover:underline text-sm">
+      + Ajouter un type de billet
+    </button>
+  </div>
+
+  <!-- Bouton -->
+  <div class="text-right pt-4">
+    <button type="submit"
+      class="bg-green-600 hover:bg-green-700 text-white font-semibold px-6 py-2 rounded-full transition">
+      Mettre à jour
+    </button>
+  </div>
+</form>

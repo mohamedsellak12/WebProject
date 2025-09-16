@@ -1,0 +1,121 @@
+<div class="min-h-screen bg-[#0A1128] text-white p-6">
+  <div *ngIf="!loading" class="max-w-6xl mt-10 mx-auto grid md:grid-cols-2 gap-8">
+    
+    <!-- Image -->
+    <div>
+      <img [src]="getImageUrl(event.image)" alt="Affiche de l'événement" class="rounded-xl shadow-lg w-full object-cover">
+    </div>
+
+    <!-- Détails -->
+    <div *ngIf="!showTicketSelection" class="flex flex-col justify-between space-y-6 relative">
+      <div>
+        <div class="flex items-center space-x-2 mb-2">
+          <!-- <img src="assets/logo-sukoon.png" class="h-6" alt="SUkoon logo"> -->
+          <span class="text-sm text-gray-300">{{ event.organisateur.entreprise }}</span>
+        </div>
+
+        <!-- Titre + bouton favoris -->
+        <div class="flex items-center justify-between">
+          <h1 class="text-2xl font-bold">{{ event.titre }}</h1>
+
+          <button
+            (click)="toggleFavori()"
+            class="ml-4 focus:outline-none"
+            [title]="event.isLiked ? 'Retirer des favoris' : 'Ajouter aux favoris'"
+            aria-label="Bouton favoris"
+          >
+            <i 
+              class="fa-heart text-3xl transition-colors duration-300"
+              [ngClass]="{
+                'fas text-red-500 hover:text-red-600': event.isLiked,
+                'far text-gray-400 hover:text-gray-200': !event.isLiked
+              }"
+            ></i>
+          </button>
+        </div>
+
+        <div class="flex items-center space-x-2 text-sm mt-2 text-gray-400">     
+            <i class="fa-solid fa-location-dot"></i>
+            <span>{{ event.lieu }}</span>
+        </div>
+        <div class="flex items-center space-x-2 text-sm mt-1 text-gray-400">
+            <i class="fa-regular fa-calendar-days"></i>
+          <span>{{ event.date_debut | date:'d MMM yyyy à HH:mm' }}</span>
+        </div>
+        <p class="mt-6 text-gray-200 text-sm leading-relaxed">{{ event.description }}</p>
+      </div>
+
+      <!-- Boutons -->
+      <div class="flex justify-between items-center">
+        <button (click)="open()" [disabled]="isClosed(event.date_fin)" 
+        
+        class="bg-white w-full text-black font-semibold px-6 py-3 rounded-full hover:bg-gray-200 transition disabled:opacity-50" >
+          {{ isClosed(event.date_fin) ?"Guichet fermet":"Acheter maintenant" }}
+        </button>
+      </div>
+    </div>
+
+    <div *ngIf="showTicketSelection" class="relative bg-[#061427] text-white p-4 rounded-xl w-full max-w-md mx-auto">
+      <div class="flex justify-end">
+        <button class="text-sm text-gray-300 hover:text-white" (click)="fermer()" >✕ Fermer</button>
+      </div>
+
+      <div class="space-y-4 mt-2">
+        <div *ngFor="let billet of event.types_billets" class="flex items-center justify-between border border-gray-700 rounded-lg px-4 py-3">
+          <div class="font-semibold">{{ billet.libelle }}</div>
+          <div class="text-green-400 font-semibold">{{ billet.prix }} MAD</div>
+          <div class="flex items-center space-x-2">
+            <button (click)="dincrement(billet)" class="bg-gray-700 px-2 py-1 rounded hover:bg-gray-600">−</button>
+            <span>{{ billet.quantite || 0 }}</span>
+            <button (click)="increment(billet)" class="bg-gray-700 px-2 py-1 rounded hover:bg-gray-600">+</button>
+          </div>
+        </div>
+      </div>
+
+      <button
+        class="w-full mt-6 py-3 rounded-full font-semibold transition flex justify-between items-center px-6"
+        [disabled]="totalQuantite === 0"
+        [ngClass]="{
+          'bg-gray-700 text-gray-400 cursor-not-allowed': totalQuantite === 0,
+          'bg-white text-black hover:bg-gray-200': totalQuantite > 0
+        }"
+        (click)="OnOpen()"
+      >
+        <span>Continuer</span>
+
+        <div *ngIf="totalQuantite>0" class="flex flex-col items-end text-xs font-semibold">
+          <span class="text-[10px]">{{ totalQuantite }} {{ totalQuantite > 1 ? 'billets' : 'billet' }}</span>
+          <span class="text-sm">{{ getTotalPrix() | number: '1.2-2' }} MAD</span>
+        </div>
+      </button>
+    </div>
+
+  </div>
+  <div *ngIf="loading"  >
+    <app-loading></app-loading>
+  </div>
+  <!-- Overlay -->
+  <div *ngIf="isOpen" class="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50">
+    <!-- Popup box -->
+    <div class="bg-white rounded-lg shadow-lg w-full max-w-md p-6 text-gray-800">
+      <h2 class="text-xl font-semibold mb-4">Confirmer votre commande</h2>
+
+      <p class="mb-6">Voulez-vous vraiment finaliser votre commande ?</p>
+
+      <div class="flex justify-end space-x-3">
+        <button
+          class="bg-gray-200 hover:bg-gray-300 text-gray-800 font-medium px-4 py-2 rounded"
+          (click)="onCancel()"
+        >
+          Annuler
+        </button>
+        <button
+          class="bg-blue-600 hover:bg-blue-700 text-white font-medium px-4 py-2 rounded"
+          (click)="acheter()"
+        >
+          Confirmer
+        </button>
+      </div>
+    </div>
+  </div>
+</div>

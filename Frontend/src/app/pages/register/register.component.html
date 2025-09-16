@@ -1,0 +1,76 @@
+<div class="flex justify-center items-center min-h-screen p-4 bg-[#0A1128] text-white">
+  <div *ngIf="loading" >
+    <app-loading></app-loading>
+  </div>
+
+  <div *ngIf="!loading" class="w-full max-w-2xl bg-[#0A1128] shadow-md rounded-xl p-8 border border-gray-700">
+    <h2 class="text-2xl font-bold text-center mb-2 text-white">Créez votre compte</h2>
+    <p class="text-sm text-center text-gray-400 mb-6">Veuillez compléter les détails de votre compte.</p>
+
+    <div *ngIf="errors" class="text-red-500 mb-4 text-center">
+      {{ errors.message }}
+    </div>
+
+    <form #registerForm="ngForm" (ngSubmit)="onSubmit()" class="space-y-5">
+      <div [ngClass]="formData.role ? 'flex flex-col lg:flex-row gap-8' : 'flex flex-col gap-4'">
+        <!-- Partie gauche : champs communs -->
+        <div [ngClass]="formData.role ? 'flex-1 space-y-4' : 'w-full space-y-4'">
+          <input name="name" [(ngModel)]="formData.username" required placeholder="Nom d'utilisateur"
+            class="w-full p-3 rounded-full bg-[#0A1128] border border-gray-600 text-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-blue-500" />
+
+          <input name="email" [(ngModel)]="formData.email" required type="email" placeholder="Email"
+            class="w-full p-3 rounded-full bg-[#0A1128] border border-gray-600 text-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-blue-500" />
+
+          <input name="password" [(ngModel)]="formData.password" required type="password" placeholder="Mot de passe"
+            class="w-full p-3 rounded-full bg-[#0A1128] border border-gray-600 text-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-blue-500" />
+
+          <input name="password_confirmation" [(ngModel)]="formData.password_confirmation" required type="password"
+            placeholder="Confirmer le mot de passe"
+            class="w-full p-3 rounded-full bg-[#0A1128] border border-gray-600 text-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-blue-500" />
+
+          <select name="role" [(ngModel)]="formData.role" required
+            class="w-full p-3 rounded-full bg-[#0A1128] border border-gray-600 text-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-blue-500">
+            <option value="" disabled selected>Choisissez un rôle</option>
+            <option value="client">Client</option>
+            <option value="organisateur">Organisateur</option>
+          </select>
+        </div>
+
+        <!-- Partie droite : champs spécifiques -->
+        <div *ngIf="formData.role" class="flex-1 space-y-4">
+          <!-- Champs Client -->
+          <ng-container *ngIf="formData.role === 'client'">
+            <input name="nom" [(ngModel)]="formData.nom" placeholder="Nom"
+              class="w-full p-3 rounded-full bg-[#0A1128] border border-gray-600 text-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-blue-500" />
+            <input name="prenom" [(ngModel)]="formData.prenom" placeholder="Prénom"
+              class="w-full p-3 rounded-full bg-[#0A1128] border border-gray-600 text-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-blue-500" />
+            <input name="tel" [(ngModel)]="formData.telephone" placeholder="Téléphone"
+              class="w-full p-3 rounded-full bg-[#0A1128] border border-gray-600 text-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-blue-500" />
+            <input name="adresse" [(ngModel)]="formData.adresse" placeholder="Adresse"
+              class="w-full p-3 rounded-full bg-[#0A1128] border border-gray-600 text-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-blue-500" />
+          </ng-container>
+
+          <!-- Champs Organisateur -->
+          <ng-container *ngIf="formData.role === 'organisateur'">
+            <input name="societe" [(ngModel)]="formData.entreprise" placeholder="Nom de la société"
+              class="w-full p-3 rounded-full bg-[#0A1128] border border-gray-600 text-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-blue-500" />
+            <input name="site_web" [(ngModel)]="formData.site_web" placeholder="Site web"
+              class="w-full p-3 rounded-full bg-[#0A1128] border border-gray-600 text-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-blue-500" />
+          </ng-container>
+        </div>
+      </div>
+
+      <div class="mt-6 text-center">
+        <button type="submit"
+          class="w-full bg-white text-black font-semibold py-3 rounded-full hover:bg-orange-500 transition">
+          S'inscrire
+        </button>
+      </div>
+    </form>
+
+    <p class="mt-6 text-center text-sm text-gray-400">
+      Vous avez déjà un compte ?
+      <a routerLink="/login" class="text-white hover:underline hover:text-orange-500">Connexion</a>
+    </p>
+  </div>
+</div>

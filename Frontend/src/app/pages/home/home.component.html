@@ -1,0 +1,127 @@
+<div class="bg-[#030e1a] min-h-screen px-4 py-6">
+  <!-- Filtres et recherche -->
+  <div class="flex flex-wrap items-center justify-between gap-4 mb-6">
+    <!-- Boutons catégorie -->
+    <div class="flex flex-wrap gap-2">
+      <button
+        (click)="onCategorieClick('')"
+        [ngClass]="categorieSelectionnee === '' ? 'bg-white text-black' : 'bg-[#0c1b2a] text-white border-white border'"
+        class="px-4 py-2 rounded-xl text-sm font-medium hover:scale-105 transition-all"
+      >
+        Tous
+      </button>
+      <button
+        *ngFor="let cat of categories"
+        (click)="onCategorieClick(cat.id)"
+        [ngClass]="{
+          'bg-white text-black': categorieSelectionnee === cat.id,
+          'bg-[#0c1b2a] text-white border border-white': categorieSelectionnee !== cat.id
+        }"
+        class="px-4 py-2 rounded-xl text-sm font-medium hover:scale-105 transition-all"
+      >
+        {{ cat.nom }}
+      </button>
+    </div>
+
+    <!-- Barre de recherche -->
+    <div class="flex items-center gap-2 bg-[#0c1b2a] text-white px-4 py-2 rounded-full w-full md:w-auto">
+      <input
+        type="text"
+        [(ngModel)]="searchTerm"
+        (input)="onFilterChange()"
+        placeholder="Rechercher..."
+        class="bg-transparent focus:outline-none text-sm w-full"
+      />
+      <i class="fa fa-search text-sm"></i>
+    </div>
+  </div>
+
+  <!-- Filtres de date -->
+  <div class="flex gap-6 text-white font-medium py-4 px-2">
+    <span
+      class="cursor-pointer"
+      [ngClass]="{ 'border-white border-b-2': selectedDateRange === 'semaine' }"
+      (click)="filterByDate('semaine')"
+    >
+      Cette semaine
+    </span>
+    <span
+      class="cursor-pointer"
+      [ngClass]="{ 'border-white border-b-2': selectedDateRange === 'mois' }"
+      (click)="filterByDate('mois')"
+    >
+      Ce mois-ci
+    </span>
+    <span
+      class="cursor-pointer"
+      [ngClass]="{ 'border-white border-b-2': selectedDateRange === '' }"
+      (click)="filterByDate('')"
+    >
+      Tous
+    </span>
+  </div>
+
+  <!-- Liste des événements -->
+  <div *ngIf="!loading" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6 mt-6">
+    <div
+      *ngFor="let evenement of visibleEvenements"
+      class="bg-[#0c1b2a] text-white rounded-2xl shadow-xl overflow-hidden hover:scale-[1.02] transition-all duration-300"
+    >
+      <!-- Organisateur -->
+      <div class="flex items-center gap-2 p-3 text-xs font-semibold uppercase text-gray-300">
+        <div class="w-6 h-6 rounded-full bg-white text-[#0c1b2a] flex items-center justify-center text-sm font-bold">
+          {{ evenement.organisateur?.entreprise?.charAt(0) }}
+        </div>
+        {{ evenement.organisateur?.entreprise }}
+      </div>
+
+      <!-- Image -->
+      <a [routerLink]="'/reserver/' + evenement.id">
+        <div class="relative">
+          <img
+            [src]="getImageUrl(evenement.image)"
+            [alt]="evenement.titre"
+            class="w-full h-48 object-cover"
+          />
+        </div>
+      </a>
+
+      <!-- Détails -->
+      <div class="p-4 space-y-2">
+        <h3 class="text-sm font-semibold leading-5 line-clamp-2">{{ evenement.titre }}</h3>
+
+        <div class="flex items-center gap-2 text-gray-400 text-sm">
+          <i class="fa-solid fa-location-dot"></i>
+          <span class="truncate">{{ evenement.lieu }}</span>
+        </div>
+
+        <div class="flex items-center gap-2 text-gray-400 text-sm">
+          <i class="fa-regular fa-calendar-days"></i>
+          <span>{{ evenement.date_debut | date: 'dd MMM yyyy à HH:mm' }}</span>
+        </div>
+
+        <!-- Prix -->
+        <div class="text-center bg-white text-[#0c1b2a] font-bold py-1.5 mt-2 rounded-xl text-sm">
+          {{ getPrixMin(evenement.types_billets) }} MAD
+        </div>
+      </div>
+    </div>
+  </div>
+  <!-- Bouton Voir plus -->
+<div *ngIf="hasMore()" class="text-center mt-6">
+  <button (click)="loadMore()"
+    class="px-6 py-2 bg-white text-[#0c1b2a] rounded-full font-semibold hover:bg-gray-200 transition">
+    Voir plus d'événements
+  </button>
+</div>
+
+
+  <!-- États -->
+  <div *ngIf="loading" class="text-center text-white mt-10 text-lg">
+    <app-loading></app-loading>
+  </div>
+  <div *ngIf="!loading && evenements.length === 0" class="text-center text-white mt-10 text-lg">Aucun événement trouvé.</div>
+  <div class="mt-4">
+      <app-footer></app-footer>
+  </div>
+</div>

@@ -1,0 +1,48 @@
+<div class="max-w-5xl mx-auto p-4">
+  <h2 class="text-2xl font-bold  mb-6">Événements non validés</h2>
+
+  <div *ngIf="evenements.length > 0 && !loading" class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+    <div
+      *ngFor="let event of evenements"
+        class="bg-white shadow-md rounded-lg overflow-hidden transition hover:shadow-lg flex flex-col group"
+    >
+        <img
+    *ngIf="event.image"
+    [src]="getImageUrl(event.image)"
+    alt="Image de l’événement"
+    class="w-full h-40 object-cover transform transition-transform duration-300 group-hover:scale-105"
+  />
+
+      <div class="p-4 space-y-2">
+        <h3 class="text-lg font-semibold text-gray-900">{{ event.titre }}</h3>
+        <p class="text-sm text-gray-600">{{ event.description }}</p>
+        <p class="text-xs text-gray-400"><i class="fa-regular fa-calendar-days text-sm"></i> {{ event.date_debut | date: 'longDate' }} </p>
+        <p class="text-xs text-gray-400"><i class="fa-solid fa-location-dot text-sm"></i> {{ event.lieu }}</p>
+      </div>
+      
+        <div class="flex gap-2 mt-auto">
+          <button
+            (click)="validerEvenement(event.id)"
+            class="flex-1 bg-green-600 hover:bg-green-700 text-white text-sm py-2 px-3 rounded-lg transition"
+          >
+            Valider
+          </button>
+          <button
+            (click)="supprimerEvenement(event.id)"
+            class="flex-1 bg-red-600 hover:bg-red-700 text-white text-sm py-2 px-3 rounded-lg transition"
+          >
+            Refuser
+          </button>
+        </div>
+    </div>
+  </div>
+
+</div>
+
+<div *ngIf="loading">
+   <app-loading></app-loading>
+</div>
+
+<div *ngIf="evenements.length ==0 && !loading" >
+  <p class="text-center ">Aucun événement non validé pour le moment.</p>
+</div>

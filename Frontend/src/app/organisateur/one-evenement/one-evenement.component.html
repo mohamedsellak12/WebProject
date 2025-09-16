@@ -1,0 +1,47 @@
+<div class="max-w-3xl mx-auto p-4">
+
+  <!-- Loader -->
+  <div *ngIf="loading">
+    <p class="text-center text-gray-400">Chargement des détails...</p>
+  </div>
+
+  <!-- Contenu principal -->
+  <div *ngIf="evenement && !loading" class=" text-white  rounded-xl overflow-hidden">
+
+    <!-- Image -->
+    <img
+      *ngIf="evenement.image"
+      [src]="getImageUrl(evenement.image)"
+      alt="Image de l’événement"
+      class="w-full h-64 object-cover rounded-t-xl border-b border-gray-800"
+    />
+
+    <div class="p-6">
+      <h1 class="text-3xl font-bold mb-4 text-white">{{ evenement.title }}</h1>
+
+      <div class="space-y-2 text-gray-300">
+        <p><span class="font-semibold text-white">Description :</span> {{ evenement.description }}</p>
+        <p><span class="font-semibold text-white">Date :</span> {{ evenement.date_debut | date: 'fullDate' }}</p>
+        <p><span class="font-semibold text-white">Heure :</span> {{ evenement.date_debut | date: 'shortTime' }}</p>
+        <p><span class="font-semibold text-white">Lieu :</span> {{ evenement.lieu }}</p>
+      </div>
+
+      <!-- Actions -->
+      <div class="mt-6 flex flex-col sm:flex-row gap-3">
+        <a
+          [routerLink]="['/organisateur/evenement', evenement.id]"
+          class="bg-orange-500 hover:bg-orange-600 text-white font-semibold py-2 px-4 rounded-lg w-full sm:w-auto text-center transition"
+        >
+          Modifier
+        </a>
+
+        <button
+          (click)="onDelete(evenement.id)"
+          class="bg-red-600 hover:bg-red-700 text-white font-semibold py-2 px-4 rounded-lg w-full sm:w-auto transition"
+        >
+          Supprimer
+        </button>
+      </div>
+    </div>
+  </div>
+</div>

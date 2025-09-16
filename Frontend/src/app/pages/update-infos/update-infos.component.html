@@ -1,0 +1,97 @@
+<form (ngSubmit)="onSubmit()" *ngIf="user" class="max-w-xl mx-auto mt-6  p-6   rounded-2xl  space-y-6">
+  <h2 class="text-2xl font-bold text-center ">Modifier votre profil</h2>
+
+  <div>
+    <label class="block mb-1 text-sm font-medium ">Nom d'utilisateur</label>
+    <input [(ngModel)]="user.username" name="username" required
+      class="w-full p-2 border border-gray-300 bg-gray-900 rounded-md focus:ring focus:ring-blue-200" />
+  </div>
+
+  <div>
+    <label class="block mb-1 text-sm font-medium ">Email</label>
+    <input [(ngModel)]="user.email" name="email" type="email" required
+      class="w-full p-2 border border-gray-300 bg-gray-900 rounded-md focus:ring focus:ring-blue-200" />
+  </div>
+
+  <!-- Client -->
+  <ng-container *ngIf="role === 'client'">
+    <div>
+      <label class="block mb-1 text-sm font-medium ">Nom</label>
+      <input [(ngModel)]="user.client.nom" name="nom"
+        class="w-full p-2 border border-gray-300 bg-gray-900 rounded-md focus:ring focus:ring-blue-200" />
+    </div>
+
+    <div>
+      <label class="block mb-1 text-sm font-medium ">Prénom</label>
+      <input [(ngModel)]="user.client.prenom" name="prenom"
+        class="w-full p-2 border border-gray-300 bg-gray-900 rounded-md focus:ring focus:ring-blue-200" />
+    </div>
+
+    <div>
+      <label class="block mb-1 text-sm font-medium ">Téléphone</label>
+      <input [(ngModel)]="user.client.telephone" name="telephone"
+        class="w-full p-2 border border-gray-300 bg-gray-900 rounded-md focus:ring focus:ring-blue-200" />
+    </div>
+
+    <div>
+      <label class="block mb-1 text-sm font-medium ">Adresse</label>
+      <input [(ngModel)]="user.client.adresse" name="adresse"
+        class="w-full p-2 border border-gray-300 bg-gray-900 rounded-md focus:ring focus:ring-blue-200" />
+    </div>
+  </ng-container>
+
+  <!-- Organisateur -->
+  <ng-container *ngIf="role === 'organisateur'">
+    <div>
+      <label class="block mb-1 text-sm font-medium ">Nom de l'entreprise</label>
+      <input [(ngModel)]="user.organisateur.entreprise" name="nom_entreprise"
+        class="w-full p-2 border border-gray-300 bg-gray-900 rounded-md focus:ring focus:ring-blue-200" />
+    </div>
+
+    <div>
+      <label class="block mb-1 text-sm font-medium ">Site web</label>
+      <input [(ngModel)]="user.organisateur.site_web" name="site_web"
+        class="w-full p-2 border border-gray-300  bg-gray-900 rounded-md focus:ring focus:ring-blue-200" />
+    </div>
+  </ng-container>
+
+  <div class="text-center">
+    <button type="submit"
+      class="px-6 py-2 bg-white text-gray-900  font-semibold rounded-md hover:bg-orange-700 transition">
+      Enregistrer
+    </button>
+  </div>
+</form>
+
+
+<div *ngIf="loading"  >
+   <app-loading></app-loading>
+</div>
+
+<!-- Overlay -->
+<div
+  class="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50"
+  *ngIf="message"
+>
+  
+  <div class="bg-white w-11/12 max-w-md rounded-xl shadow-lg p-6 relative text-center">
+   
+    <div class="mx-auto mb-4 w-24 h-24 flex items-center justify-center rounded-full bg-green-600">
+      <svg class="w-12 h-12 text-white" fill="none" stroke="currentColor" stroke-width="4" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+      </svg>
+    </div>
+
+    <h2 class="text-xl font-semibold mb-2">Succès !</h2>
+    <h1 class="">{{ message }}</h1>
+
+    <button
+      class="mt-6 bg-red-500 text-white px-4 py-2 rounded hover:bg-red-600"
+      (click)="closeModal()"
+    >
+      Fermer
+    </button>
+  </div>
+</div>
+
+

@@ -1,0 +1,111 @@
+<!-- NAVBAR -->
+<nav class=" fixed top-0 left-0 w-full h-20 bg-[#0A1128] border-b border-gray-200 shadow-sm z-50">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="flex justify-between items-center ">
+     
+      <div routerLink="/" class="flex items-center cursor-pointer w-64 h-20 ">
+      
+        <img src="/ChatGPT_Image_Jun_24__2025__03_46_10_PM-removebg-preview.png" alt="vv" class="w-full h-full  object-cover p-0 " />
+         <!-- <div class="flex items-center space-x-3">
+
+           <div class="w-72 h-20  bg-yellow-600 flex items-center justify-center overflow-hidden">
+            </div>
+
+
+             
+          </div> -->
+
+      </div>
+      <div class="flex justify-between">
+
+          <a *ngIf="!checkToken" routerLink="/login" (click)="closeMenu()" class="block text-white hover:text-yellow-600">
+          Connexion
+        </a>
+    
+          <!-- Bouton Menu -->
+          <button *ngIf="checkToken" #menuButton (click)="toggleMenu()" class=" hover:text-white text-white focus:outline-none">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2"
+                 viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round">
+              <path *ngIf="!menuOpen" d="M4 6h16M4 12h16M4 18h16" />
+            
+            </svg>
+          </button>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<!-- BACKDROP -->
+<div 
+
+  *ngIf="menuOpen"
+  class="fixed inset-0 bg-black bg-opacity-50 z-50"
+  (click)="closeMenu()"
+>
+
+<div
+class=" fixed top-0 right-0 w-full sm:w-96 h-full bg-white shadow-2xl z-50 transform transition-transform duration-300 "
+
+[ngClass]="{ 'translate-x-0': menuOpen, 'translate-x-full': !menuOpen }"
+#menu
+>
+  <!-- HEADER -->
+  <div class="p-4 border-b flex justify-end">
+    <button (click)="closeMenu()" class="text-gray-700 hover:text-red-500 text-3xl font-bold">
+      &times;
+    </button>
+  </div>
+
+  <!-- USER INFO -->
+  <div *ngIf="checkToken" class="flex items-center gap-4 p-4 bg-gray-100 shadow-inner">
+    <div class="w-16 h-16 rounded-full bg-blue-600 text-white flex items-center justify-center text-2xl font-bold">
+      {{ getInitial() }}
+    </div>
+    <div class="text-gray-800">
+      <h1 class="font-semibold text-lg">{{ user?.username }}</h1>
+      <p class="text-sm text-gray-600">{{ user?.email }}</p>
+      <p class="text-sm text-gray-500 italic">{{ user?.role }}</p>
+    </div>
+  </div>
+
+  <!-- NAVIGATION LINKS -->
+  <div class="p-4 space-y-4">
+    <a routerLink="/" (click)="closeMenu()" class="block text-gray-700 hover:text-blue-600">Accueil</a>
+
+    <a *ngIf="checkToken " 
+      [routerLink]="goToDashboard()" 
+      (click)="closeMenu()" 
+      
+      class="block text-gray-700 hover:text-blue-600">
+     Tableau de bord
+   </a>
+    <a *ngIf="checkToken " 
+       [routerLink]="goToUserInfos()" 
+       (click)="closeMenu()" 
+       class="block text-gray-700 hover:text-blue-600">
+      Mes informations
+    </a>
+
+    <a *ngIf="checkToken" 
+     [routerLink]="goToUserPassword()"
+     (click)="closeMenu()" class="block text-gray-700 hover:text-blue-600">Mot de passe</a>
+
+    <a *ngIf="user.role==='admin'" ng routerLink="/admin/categories" class="block text-gray-700 hover:text-blue-600">Gestion des  catégories</a>
+    <a *ngIf="user.role==='admin'" ng routerLink="/admin/Evenement-no-valider" class="block text-gray-700 hover:text-blue-600">Valider des Evenement</a>
+    <a *ngIf="user.role==='organisateur'" ng routerLink="/organisateur/evenement" class="block text-gray-700 hover:text-blue-600">Ajouter un Evenement</a>
+    <a *ngIf="user.role==='organisateur'" ng routerLink="/organisateur/evenements" class="block text-gray-700 hover:text-blue-600">Mes Evenements</a>
+    <a *ngIf="user.role==='client'" ng routerLink="/client/mesreservation" class="block text-gray-700 hover:text-blue-600">Mes Reservation</a>
+
+    <div *ngIf="checkToken">
+      <app-logout (click)="closeMenu()"></app-logout>
+    </div>
+
+    
+    
+  </div>
+  
+</div>
+</div>
+
+
+

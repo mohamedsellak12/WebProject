@@ -1,0 +1,207 @@
+<div class="min-h-screen  flex">
+  <!-- Main content -->
+  <div class="flex-1 flex flex-col">
+
+    <main class="p-6 space-y-8">
+
+      <!-- Stat cards -->
+      <div *ngIf="user.role==='admin'" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        <!-- Total événements -->
+        <div class="bg-white shadow-lg rounded-2xl p-5 hover:shadow-xl  transition-all duration-300">
+          <div class="flex items-center gap-4">
+            <div class="bg-blue-100 text-blue-600 p-2 rounded-full">
+              <i class="fa-solid fa-calendar-check text-xl"></i>
+            </div>
+            <div>
+              <h2 class="text-sm text-gray-500">Total Événements</h2>
+              <p class="text-2xl font-bold text-gray-800 mt-1">{{ NumberOfAllEvents }}</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Événements validés -->
+        <div class="bg-white shadow-lg rounded-2xl p-5 hover:shadow-xl transition-all duration-300">
+          <div class="flex items-center gap-4">
+            <div class="bg-green-100 text-green-600 p-2 rounded-full">
+              <i class="fa-solid fa-check-circle text-xl"></i>
+            </div>
+            <div>
+              <h2 class="text-sm text-gray-500">Événements Validés</h2>
+              <p class="text-2xl font-bold text-green-600 mt-1">{{ numberOfEventsValid }}</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Événements disponibles -->
+        <div class="bg-white shadow-lg rounded-2xl p-5 hover:shadow-xl transition-all duration-300">
+          <div class="flex items-center gap-4">
+            <div class="bg-blue-100 text-blue-600 p-2 rounded-full">
+              <i class="fa-solid fa-bolt text-xl"></i>
+            </div>
+            <div>
+              <h2 class="text-sm text-gray-500">Événements disponibles</h2>
+              <p class="text-2xl font-bold text-blue-600 mt-1">{{ numberOfEventsDispo }}</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- En attente -->
+        <div routerLink="/admin/Evenement-no-valider"
+          class="bg-white shadow-lg rounded-2xl p-5 hover:shadow-xl transition-all duration-300 cursor-pointer">
+          <div class="flex items-center gap-4">
+            <div class="bg-red-100 text-red-500 p-2 rounded-full">
+              <i class="fa-solid fa-hourglass-half text-xl"></i>
+            </div>
+            <div>
+              <h2 class="text-sm text-gray-500">Événements en attente</h2>
+              <p class="text-2xl font-bold text-red-500 mt-1">{{ numberOfEventsEnAttent }}</p>
+            </div>
+          </div>
+        </div>
+      </div>
+   <div *ngIf="user.role === 'admin'" class="p-4">
+  <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+
+    <!-- Stats utilisateurs -->
+    <div >
+      <app-stats-utilisateurs></app-stats-utilisateurs>
+    </div>
+
+    <!-- Événements récents -->
+    <div class="bg-white shadow-lg rounded-2xl p-6">
+      <h2 class="text-lg font-semibold text-gray-800 mb-4">Événements récents</h2>
+
+      <ul *ngIf="eventsRecents.length > 0" class="divide-y divide-gray-200 max-h-[350px] overflow-y-auto">
+        <li *ngFor="let e of eventsRecents" class="py-3 flex justify-between items-center">
+          <div class="flex flex-col">
+            <span class="text-gray-700 font-medium truncate max-w-[200px]">{{ e.titre }}</span>
+            <span class="text-xs text-gray-500">{{ e.categorie?.libelle }}</span>
+          </div>
+          <span class="text-sm text-gray-500 whitespace-nowrap">{{ e.date_debut | date:'dd MMM yyyy à HH:mm' }}</span>
+        </li>
+      </ul>
+
+      <div *ngIf="eventsRecents?.length === 0" class="text-gray-400 text-sm text-center py-6">
+        Aucun événement récent.
+      </div>
+    </div>
+
+  </div>
+</div>
+
+    
+      <div *ngIf="user.role==='organisateur'">
+        <app-stats-billets-component></app-stats-billets-component>      
+      </div>
+
+   <div *ngIf="user.role==='client'" class=" min-h-screen p-6 text-white font-sans">
+  <!-- Titre -->
+  <div class="flex items-center mb-4 space-x-2 border-b border-orange-500 pb-2">
+       <i class="fa-solid fa-chart-line w-5 text-orange-500"></i>
+  
+       <h1 class="text-xl font-bold">Tableau de bord</h1>
+  </div>
+
+  <!-- Statistiques -->
+  <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-8">
+    <!-- Commandes validées -->
+    <div class="bg-[#0c1b2a] p-4 rounded-xl shadow-md flex flex-col justify-between">
+      <div class="flex justify-between items-start">
+        <span class="text-3xl font-bold text-orange-500 ">{{ NumberOfReservationValidated }}</span>
+        <div class="bg-[#1e2b3a] p-2 rounded-full">
+ <i class="fa-solid fa-circle-check text-xl text-gray-400"></i>
+        </div>
+      </div>
+      <div class="mt-4">
+        <p class="text-sm font-semibold">Commandes validées</p>
+        <div class="flex justify-between items-center border-t border-orange-500 mt-2 pt-2 text-sm text-gray-400">
+          <span>Historique des commandes</span>
+          <i class="fa-solid fa-arrow-up-right-from-square text-orange-500"></i>
+        </div>
+      </div>
+    </div>
+
+    <!-- Total dépensé -->
+    <div class="bg-[#0c1b2a] p-4 rounded-xl shadow-md flex flex-col justify-between">
+      <div class="flex justify-between items-start">
+        <span class="text-3xl font-bold text-orange-500">0,00 MAD</span>
+        <div class="bg-[#1e2b3a] p-2 rounded-full">
+          <i class="fa-solid fa-ticket text-xl text-gray-400"></i>
+        </div>
+      </div>
+      <div class="mt-4">
+        <p class="text-sm font-semibold">Total dépensé</p>
+        <div class="flex justify-between items-center border-t border-orange-500 mt-2 pt-2 text-sm text-gray-400">
+          <span>Historique des commandes</span>
+          <i class="fa-solid fa-arrow-up-right-from-square text-orange-500"></i>
+        </div>
+      </div>
+    </div>
+
+    <!-- Solde -->
+    <div class="bg-[#0c1b2a] p-4 rounded-xl shadow-md flex flex-col justify-between">
+      <div class="flex justify-between items-start">
+        <span class="text-3xl font-bold text-orange-500">0,00 MAD</span>
+        <div class="bg-[#1e2b3a] p-2 rounded-full">
+          <i class="fa-solid fa-wallet text-xl text-gray-400"></i>
+        </div>
+      </div>
+      <div class="mt-4">
+        <p class="text-sm font-semibold">Solde actuel</p>
+        <div class="flex justify-between items-center border-t border-orange-500 mt-2 pt-2 text-sm text-gray-400">
+          <span>Historique des commandes</span>
+          <i class="fa-solid fa-arrow-up-right-from-square text-orange-500"></i>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Dernières réservations -->
+  <div class="flex justify-between items-center mb-2">
+    <h2 class="text-lg font-bold">Mes dernières réservations</h2>
+    <button routerLink="/client/mesreservation" class="border border-orange-500 px-4 py-1.5 rounded-full text-sm text-white hover:bg-orange-500 transition">
+      voir tout
+    </button>
+  </div>
+
+  <!-- Tableau -->
+  <div *ngIf="!loading" class="overflow-x-auto rounded-lg shadow-lg">
+    <table class="w-full text-sm bg-[#0c1b2a]">
+      <thead class="bg-[#121f2d] text-left">
+        <tr
+        
+        >
+          <th class="py-3 px-4">Réf.</th>
+          <th class="py-3 px-4">Événement</th>
+          <th class="py-3 px-4">Montant</th>
+          <th class="py-3 px-4">État</th>
+          <th class="py-3 px-4"></th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr
+        *ngFor="let res of commandesRecents"
+         class="border-t border-gray-700">
+          <td class="py-3 px-4">{{ res.ref }}</td>
+          <td class="py-3 px-4">{{ res.evenement }}</td>
+          <td class="py-3 px-4">{{ res.montant }}</td>
+          <td class="py-3 px-4">
+            <span class="px-4 py-1 border border-white rounded-full text-xs inline-block">{{ res.etat }}</span>
+          </td>
+          <td  class="py-3 px-4 text-center">
+            <i routerLink='/client/reservation/{{ res.id }}' class="fa-solid fa-eye text-orange-500 cursor-pointer"></i>
+          </td>
+        </tr>
+       
+      </tbody>
+    </table>
+  </div>
+  <div *ngIf="loading">
+    <app-loading></app-loading>
+  </div>
+</div>
+
+
+    </main>
+  </div>
+</div>

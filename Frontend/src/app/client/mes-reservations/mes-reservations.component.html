@@ -1,0 +1,57 @@
+<div class="p-4 md:p-6">
+  <h2 class="text-xl md:text-2xl font-bold mb-4 ">🎟️ Mes réservations</h2>
+
+  <div *ngIf="loading" >
+    <app-loading></app-loading>
+  </div>
+
+  <div class="overflow-x-auto rounded-lg border border-gray-700">
+    <table
+      *ngIf="!loading"
+      class="min-w-full text-sm text-left text-white bg-gray-900"
+    >
+      <thead class="bg-gray-800 text-gray-300">
+        <tr>
+          <th class="px-4 py-3">Réf.</th>
+          <th class="px-4 py-3">Événement</th>
+          <th class="px-4 py-3">Date</th>
+          <th class="px-4 py-3">Montant</th>
+          <th class="px-4 py-3">État</th>
+          <th class="px-4 py-3 text-center">Détail</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr
+          *ngFor="let res of mesreservations"
+          class="border-t border-gray-700 hover:bg-gray-800 transition"
+        >
+          <td class="px-4 py-3 whitespace-nowrap">{{ res.ref }}</td>
+          <td class="px-4 py-3 whitespace-nowrap">{{ res.evenement }}</td>
+          <td class="px-4 py-3 whitespace-nowrap">{{ res.date | date: 'short' }}</td>
+          <td class="px-4 py-3 whitespace-nowrap">{{ res.montant }}</td>
+          <td class="px-4 py-3">
+            <span
+              class="px-2 py-1 rounded-full text-xs font-semibold"
+              [ngClass]="{
+                'bg-yellow-400 text-black': res.etat === 'en_attente',
+                'bg-green-500 text-white': res.etat === 'payée',
+                'bg-red-500 text-white': res.etat === 'annulée'
+              }"
+            >
+              {{ res.etat }}
+            </span>
+          </td>
+          <td class="px-4 py-3 text-center">
+            <a
+              [routerLink]="['/client/reservation', res.id]"
+              class="text-blue-400 hover:underline"
+            >
+              <i class="fa-solid fa-eye"></i>
+ Voir
+            </a>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>

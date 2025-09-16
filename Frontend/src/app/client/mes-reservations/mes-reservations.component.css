@@ -1,0 +1,7 @@
+/* styles.css */
+table {
+  border-collapse: separate;
+  border-spacing: 0;
+  border-radius: 0.5rem;
+  overflow: hidden;
+}
